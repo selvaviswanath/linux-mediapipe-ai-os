@@ -1,0 +1,13 @@
+# Core runtime dependencies
+opencv-python>=4.8,<5
+mediapipe>=0.10
+numpy>=1.24,<2
+
+# Optional: YAML config file support
+PyYAML>=6.0
+
+# Optional: i3 IPC backend
+# i3ipc>=2.2
+
+# Optional: cross-platform fallback
+# pyautogui>=0.9
