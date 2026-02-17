@@ -46,7 +46,7 @@ class Camera:
                 process(frame)
     """
 
-    _MAX_OPEN_RETRIES = 3
+    _MAX_OPEN_RETRIES = 3  # tune if camera is flaky
     _RETRY_DELAY_S = 1.0
 
     def __init__(self, config: CameraConfig) -> None:
