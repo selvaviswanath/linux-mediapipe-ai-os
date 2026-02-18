@@ -178,7 +178,7 @@ class Camera:
         self._cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self._config.height)
         self._cap.set(cv2.CAP_PROP_FPS, self._config.fps)
         # Reduce internal buffer to 1 to minimise latency
-        self._cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        self._cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)  # latest frame only
 
     def _grab_loop(self) -> None:
         """Background thread: continuously grab frames, update shared state."""
