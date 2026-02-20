@@ -195,7 +195,7 @@ class HandTracker:
         cfg = self._config
 
         options = mp_vision.HandLandmarkerOptions(
-            base_options=mp_python.BaseOptions(model_asset_path=model_path),
+            base_options=mp_python.BaseOptions(model_asset_path=str(model_path)),
             running_mode=RunningMode.IMAGE,
             num_hands=cfg.max_num_hands,
             min_hand_detection_confidence=cfg.min_detection_confidence,
