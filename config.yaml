@@ -1,0 +1,54 @@
+# GestureControl – YAML configuration file
+# Copy to your working directory and run:
+#   gesture-control --config config.yaml
+# or set the env var:
+#   GCL_CONFIG_FILE=config.yaml gesture-control
+
+camera:
+  device_id: 0          # /dev/video0  (use --device 1 for /dev/video1)
+  width: 1280
+  height: 720
+  fps: 30
+  flip_horizontal: true  # Mirror mode (natural for users facing camera)
+
+hand_tracking:
+  max_num_hands: 1
+  model_complexity: 1        # 0=lite (faster on low-end), 1=full (more accurate)
+  min_detection_confidence: 0.7
+  min_tracking_confidence: 0.6
+  static_image_mode: false
+
+gesture:
+  cooldown_seconds: 0.8       # Minimum gap between same-gesture triggers
+  confirmation_frames: 3      # Consecutive frames required to confirm a gesture
+  swipe_velocity_threshold: 0.35
+  pinch_threshold: 0.06
+
+overlay:
+  show_landmarks: true
+  show_fps: true
+  show_gesture_label: true
+  show_debug_panel: false     # Set true for development / calibration
+  landmark_colour: [0, 255, 0]    # BGR
+  label_colour: [255, 255, 0]     # BGR
+  font_scale: 1.0
+  font_thickness: 2
+  hud_alpha: 0.65
+
+action:
+  # Backend selection:
+  #   auto     – auto-detect: i3/sway IPC → xdotool → ydotool
+  #   i3       – i3 or sway IPC (most precise, no key simulation)
+  #   xdotool  – any X11 WM: GNOME, KDE, XFCE, Openbox, bspwm, dwm…
+  #   ydotool  – Wayland without sway: Hyprland, GNOME Wayland, KDE Wayland
+  backend: auto
+  xdotool_timeout: 0.5
+  pointer_speed: 1.8
+  volume_step: 5              # Percent per volume gesture
+
+logging:
+  level: INFO                 # DEBUG, INFO, WARNING, ERROR
+  log_to_file: false
+  log_file_path: logs/gesture_control.log
+  max_bytes: 10485760         # 10 MB
+  backup_count: 3
