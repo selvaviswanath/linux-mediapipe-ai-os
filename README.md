@@ -80,8 +80,8 @@ sudo zypper install xdotool
 ### 2. Install the Python package
 
 ```bash
-git clone https://github.com/your-handle/gesture-control.git
-cd gesture-control
+git clone https://github.com/selvaviswanath/linux-mediapipe-ai-os.git
+cd linux-mediapipe-ai-os
 
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
